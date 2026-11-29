@@ -8,6 +8,7 @@ import DeviceDetail from './pages/DeviceDetail';
 import Devices from './pages/Devices';
 import Flows from './pages/Flows';
 import Login from './pages/Login';
+import Profile from './pages/Profile';
 import type { ReactNode } from 'react';
 
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="flows" element={<Flows />} />
             <Route path="alerts" element={<Alerts />} />
             <Route path="alert-rules" element={<AlertRules />} />
+            <Route path="profile" element={<Profile />} />
           </Route>
         </Routes>
       </BrowserRouter>

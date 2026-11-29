@@ -1,0 +1,100 @@
+.profile-page {
+  max-width: 640px;
+}
+
+.profile-page h2 {
+  margin-bottom: 1.5rem;
+}
+
+.profile-card {
+  background: #1a1a2e;
+  border: 1px solid #2a2a40;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.profile-card h3 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.info-label {
+  color: #888;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  align-self: center;
+}
+
+.role-badge {
+  display: inline-block;
+  background: rgba(100, 108, 255, 0.15);
+  color: #818cf8;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.profile-form label {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-form input {
+  background: #12121e;
+  border: 1px solid #2a2a40;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.profile-form input:focus {
+  outline: none;
+  border-color: #646cff;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.form-msg {
+  font-size: 0.85rem;
+  color: #22c55e;
+}
+
+.profile-loading {
+  color: #888;
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.profile-error {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
