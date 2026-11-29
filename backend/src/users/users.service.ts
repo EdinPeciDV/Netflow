@@ -1,5 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import * as bcrypt from 'bcrypt';
 import { Repository } from 'typeorm';
 import { User, UserRole } from './entities/user.entity';
 
@@ -33,10 +38,35 @@ export class UsersService {
     return this.usersRepo.save(user);
   }
 
-  async update(id: string, changes: Pick<Partial<User>, 'email'>): Promise<User> {
-    await this.usersRepo.update(id, changes);
-    const updated = await this.usersRepo.findOne({ where: { id } });
-    if (!updated) throw new NotFoundException('User not found');
-    return updated;
+  async update(
+    id: string,
+    changes: {
+      email?: string;
+      currentPassword?: string;
+      newPassword?: string;
+    },
+  ): Promise<User> {
+    const user = await this.usersRepo.findOne({ where: { id } });
+    if (!user) throw new NotFoundException('User not found');
+
+    if (changes.newPassword) {
+      if (!changes.currentPassword) {
+        throw new BadRequestException('Current password is required');
+      }
+      const valid = await bcrypt.compare(
+        changes.currentPassword,
+        user.passwordHash,
+      );
+      if (!valid) {
+        throw new BadRequestException('Current password is incorrect');
+      }
+      user.passwordHash = await bcrypt.hash(changes.newPassword, 10);
+    }
+
+    if (changes.email) {
+      user.email = changes.email;
+    }
+
+    return this.usersRepo.save(user);
   }
 }
