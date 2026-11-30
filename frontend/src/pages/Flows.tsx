@@ -14,11 +14,23 @@ interface Flow {
   createdAt: string;
 }
 
+interface Device {
+  id: string;
+  name: string;
+}
+
 const PROTOCOL_NAMES: Record<number, string> = {
   1: 'ICMP',
   6: 'TCP',
   17: 'UDP',
 };
+
+const PROTOCOL_OPTIONS = [
+  { value: '', label: 'All Protocols' },
+  { value: '6', label: 'TCP' },
+  { value: '17', label: 'UDP' },
+  { value: '1', label: 'ICMP' },
+];
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -32,16 +44,31 @@ function formatTime(iso: string): string {
 
 export default function Flows() {
   const [flows, setFlows] = useState<Flow[]>([]);
+  const [devices, setDevices] = useState<Device[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [page, setPage] = useState(0);
   const limit = 50;
 
+  const [deviceId, setDeviceId] = useState('');
+  const [protocol, setProtocol] = useState('');
+  const [startFrom, setStartFrom] = useState('');
+  const [endBefore, setEndBefore] = useState('');
+
+  useEffect(() => {
+    api.get<Device[]>('/devices').then((res) => setDevices(res.data)).catch(() => {});
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    const params: Record<string, string | number> = { limit, offset: page * limit };
+    if (deviceId) params.deviceId = deviceId;
+    if (protocol) params.protocol = protocol;
+    if (startFrom) params.startFrom = new Date(startFrom).toISOString();
+    if (endBefore) params.endBefore = new Date(endBefore).toISOString();
     api
-      .get<Flow[]>('/flows', { params: { limit, offset: page * limit } })
+      .get<Flow[]>('/flows', { params })
       .then((res) => {
         if (!cancelled) setFlows(res.data);
       })
@@ -52,7 +79,24 @@ export default function Flows() {
         if (!cancelled) setLoading(false);
       });
     return () => { cancelled = true; };
-  }, [page]);
+  }, [page, deviceId, protocol, startFrom, endBefore]);
+
+  function handleFilterChange(setter: (v: string) => void) {
+    return (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) => {
+      setter(e.target.value);
+      setPage(0);
+    };
+  }
+
+  function clearFilters() {
+    setDeviceId('');
+    setProtocol('');
+    setStartFrom('');
+    setEndBefore('');
+    setPage(0);
+  }
+
+  const hasFilters = deviceId || protocol || startFrom || endBefore;
 
   if (error) return <div className="flows-error">{error}</div>;
 
@@ -60,10 +104,51 @@ export default function Flows() {
     <div>
       <h2>Flow Records</h2>
 
+      <div className="flows-filter-bar">
+        <select value={deviceId} onChange={handleFilterChange(setDeviceId)}>
+          <option value="">All Devices</option>
+          {devices.map((d) => (
+            <option key={d.id} value={d.id}>{d.name}</option>
+          ))}
+        </select>
+
+        <select value={protocol} onChange={handleFilterChange(setProtocol)}>
+          {PROTOCOL_OPTIONS.map((p) => (
+            <option key={p.value} value={p.value}>{p.label}</option>
+          ))}
+        </select>
+
+        <label className="filter-date-label">
+          From
+          <input
+            type="datetime-local"
+            value={startFrom}
+            onChange={handleFilterChange(setStartFrom)}
+          />
+        </label>
+
+        <label className="filter-date-label">
+          To
+          <input
+            type="datetime-local"
+            value={endBefore}
+            onChange={handleFilterChange(setEndBefore)}
+          />
+        </label>
+
+        {hasFilters && (
+          <button className="btn-secondary" onClick={clearFilters}>
+            Clear
+          </button>
+        )}
+      </div>
+
       {loading ? (
         <p style={{ color: '#888', marginTop: '1rem' }}>Loading…</p>
       ) : flows.length === 0 ? (
-        <div className="flows-empty">No flow records yet.</div>
+        <div className="flows-empty">
+          {hasFilters ? 'No flows match the current filters.' : 'No flow records yet.'}
+        </div>
       ) : (
         <>
           <table className="flows-table">
