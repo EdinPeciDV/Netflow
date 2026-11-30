@@ -1,3 +1,43 @@
+.flows-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: #1a1a2e;
+  border: 1px solid #2a2a40;
+  border-radius: 8px;
+}
+
+.flows-filter-bar select,
+.flows-filter-bar input {
+  background: #12121f;
+  border: 1px solid #2a2a40;
+  color: #ccc;
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.flows-filter-bar select:focus,
+.flows-filter-bar input:focus {
+  border-color: #646cff;
+  outline: none;
+}
+
+.filter-date-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.filter-date-label input {
+  color-scheme: dark;
+}
+
 .flows-table {
   width: 100%;
   border-collapse: collapse;
