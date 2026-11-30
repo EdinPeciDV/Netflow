@@ -8,6 +8,7 @@ import DeviceDetail from './pages/DeviceDetail';
 import Devices from './pages/Devices';
 import Flows from './pages/Flows';
 import Login from './pages/Login';
+import NotFound from './pages/NotFound';
 import Profile from './pages/Profile';
 import type { ReactNode } from 'react';
 
@@ -37,7 +38,9 @@ export default function App() {
             <Route path="alerts" element={<Alerts />} />
             <Route path="alert-rules" element={<AlertRules />} />
             <Route path="profile" element={<Profile />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
