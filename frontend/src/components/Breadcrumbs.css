@@ -1,0 +1,29 @@
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: #808090;
+  margin-bottom: 1.25rem;
+}
+
+.breadcrumb-link {
+  color: #818cf8;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.breadcrumb-link:hover {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
+
+.breadcrumb-sep {
+  margin: 0 0.15rem;
+  color: #404058;
+}
+
+.breadcrumb-current {
+  color: #c0c0d0;
+  font-weight: 500;
+}
