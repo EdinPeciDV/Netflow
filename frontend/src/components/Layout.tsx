@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Breadcrumbs from './Breadcrumbs';
 import './Layout.css';
 
 export default function Layout() {
@@ -28,6 +29,7 @@ export default function Layout() {
         </button>
       </aside>
       <main className="main-content">
+        <Breadcrumbs />
         <Outlet />
       </main>
     </div>
