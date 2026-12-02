@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import api from '../api/client';
+import AlertDetailModal from '../components/AlertDetailModal';
 import { useSocket } from '../hooks/useSocket';
 import './Alerts.css';
 
@@ -50,6 +51,7 @@ export default function Alerts() {
   const [error, setError] = useState('');
   const [acking, setAcking] = useState<Set<string>>(new Set());
   const [filter, setFilter] = useState<'all' | 'active' | 'acked'>('all');
+  const [selectedEvent, setSelectedEvent] = useState<AlertEvent | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -152,7 +154,8 @@ export default function Alerts() {
           {filtered.map((ev) => (
             <div
               key={ev.id}
-              className={`alert-card ${ev.acknowledgedAt ? 'acked' : 'unacked'}`}
+              className={`alert-card ${ev.acknowledgedAt ? 'acked' : 'unacked'} clickable`}
+              onClick={() => setSelectedEvent(ev)}
             >
               <div className="alert-info">
                 <div className="alert-metric-row">
@@ -195,6 +198,15 @@ export default function Alerts() {
             </div>
           ))}
         </div>
+      )}
+
+      {selectedEvent && (
+        <AlertDetailModal
+          event={selectedEvent}
+          onClose={() => setSelectedEvent(null)}
+          onAck={handleAck}
+          acking={acking.has(selectedEvent.id)}
+        />
       )}
     </div>
   );

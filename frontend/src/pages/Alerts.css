@@ -73,6 +73,16 @@
   border-left: 3px solid #f59e0b;
 }
 
+.alert-card.clickable {
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.alert-card.clickable:hover {
+  background: #1f1f35;
+  border-color: #3a3a55;
+}
+
 .alert-card.acked {
   opacity: 0.6;
 }
