@@ -3,12 +3,15 @@ import api from '../api/client';
 import { useSocket } from '../hooks/useSocket';
 import './Alerts.css';
 
+type Severity = 'critical' | 'warning' | 'info';
+
 interface AlertEvent {
   id: string;
   alertRuleId: string;
   deviceId: string | null;
   metric: string;
   value: number;
+  severity: Severity;
   createdAt: string;
   acknowledgedAt: string | null;
 }
@@ -18,6 +21,19 @@ const metricLabels: Record<string, string> = {
   packets_per_window: 'Packets / window',
   flow_count_per_window: 'Flows / window',
 };
+
+const severityColors: Record<Severity, string> = {
+  critical: '#ef4444',
+  warning: '#f59e0b',
+  info: '#3b82f6',
+};
+
+function deriveSeverity(ev: AlertEvent): Severity {
+  if (ev.severity) return ev.severity;
+  if (ev.value > 10_000) return 'critical';
+  if (ev.value > 1_000) return 'warning';
+  return 'info';
+}
 
 function formatTime(iso: string): string {
   const d = new Date(iso);
@@ -139,9 +155,24 @@ export default function Alerts() {
               className={`alert-card ${ev.acknowledgedAt ? 'acked' : 'unacked'}`}
             >
               <div className="alert-info">
-                <span className="alert-metric">
-                  {metricLabels[ev.metric] ?? ev.metric}
-                </span>
+                <div className="alert-metric-row">
+                  <span
+                    className="severity-dot"
+                    style={{ background: severityColors[deriveSeverity(ev)] }}
+                  />
+                  <span className="alert-metric">
+                    {metricLabels[ev.metric] ?? ev.metric}
+                  </span>
+                  <span
+                    className="severity-badge"
+                    style={{
+                      background: `${severityColors[deriveSeverity(ev)]}22`,
+                      color: severityColors[deriveSeverity(ev)],
+                    }}
+                  >
+                    {deriveSeverity(ev)}
+                  </span>
+                </div>
                 <span className="alert-detail">
                   Value: {ev.value.toLocaleString()}
                   {ev.deviceId && ` · Device: ${ev.deviceId.slice(0, 8)}…`}
