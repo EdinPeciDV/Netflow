@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
+import ExportButton from '../components/ExportButton';
+import { downloadBlob, flowsToCsv, flowsToJson } from '../utils/exportData';
 import './Flows.css';
 
 interface Flow {
@@ -98,11 +100,26 @@ export default function Flows() {
 
   const hasFilters = deviceId || protocol || startFrom || endBefore;
 
+  const handleExport = useCallback(
+    (format: 'csv' | 'json') => {
+      const ts = new Date().toISOString().slice(0, 10);
+      if (format === 'csv') {
+        downloadBlob(flowsToCsv(flows), `flows-${ts}.csv`, 'text/csv');
+      } else {
+        downloadBlob(flowsToJson(flows), `flows-${ts}.json`, 'application/json');
+      }
+    },
+    [flows],
+  );
+
   if (error) return <div className="flows-error">{error}</div>;
 
   return (
     <div>
-      <h2>Flow Records</h2>
+      <div className="flows-header">
+        <h2>Flow Records</h2>
+        <ExportButton onExport={handleExport} disabled={flows.length === 0} />
+      </div>
 
       <div className="flows-filter-bar">
         <select value={deviceId} onChange={handleFilterChange(setDeviceId)}>

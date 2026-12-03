@@ -1,3 +1,14 @@
+.flows-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.flows-header h2 {
+  margin-bottom: 0;
+}
+
 .flows-filter-bar {
   display: flex;
   flex-wrap: wrap;
