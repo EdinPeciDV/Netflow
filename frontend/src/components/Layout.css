@@ -5,8 +5,8 @@
 
 .sidebar {
   width: 220px;
-  background: #1a1a2e;
-  color: #e0e0e0;
+  background: var(--bg-surface);
+  color: var(--text-primary);
   padding: 1.5rem 1rem;
   display: flex;
   flex-direction: column;
@@ -18,7 +18,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: #fff;
+  color: var(--text-heading);
   margin: 0;
 }
 
@@ -32,20 +32,20 @@
   display: block;
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
-  color: #b0b0c0;
+  color: var(--text-secondary);
   text-decoration: none;
   font-size: 0.9rem;
   transition: background 0.15s, color 0.15s;
 }
 
 .sidebar nav a:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: var(--bg-hover);
+  color: var(--text-heading);
 }
 
 .sidebar nav a.active {
-  background: rgba(99, 102, 241, 0.2);
-  color: #818cf8;
+  background: var(--accent-bg);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -53,9 +53,9 @@
   margin-top: auto;
   padding: 0.5rem 0.75rem;
   background: none;
-  border: 1px solid #2a2a40;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  color: #b0b0c0;
+  color: var(--text-secondary);
   font-size: 0.85rem;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
@@ -70,9 +70,9 @@
 .logout-btn {
   padding: 0.5rem 0.75rem;
   background: none;
-  border: 1px solid #2a2a40;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  color: #b0b0c0;
+  color: var(--text-secondary);
   font-size: 0.85rem;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
@@ -87,8 +87,8 @@
 .main-content {
   flex: 1;
   padding: 2rem;
-  background: #0f0f1a;
-  color: #e0e0e0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
   overflow-y: auto;
 }
 
@@ -100,8 +100,8 @@
   z-index: 110;
   width: 40px;
   height: 40px;
-  background: #1a1a2e;
-  border: 1px solid #2a2a40;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
   cursor: pointer;
   align-items: center;
@@ -114,7 +114,7 @@
   display: block;
   width: 20px;
   height: 2px;
-  background: #e0e0e0;
+  background: var(--text-primary);
   border-radius: 1px;
   transition: transform 0.2s;
 }
