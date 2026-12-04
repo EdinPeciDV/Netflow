@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import Breadcrumbs from './Breadcrumbs';
 import './Layout.css';
 
 export default function Layout() {
   const { logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -38,6 +40,9 @@ export default function Layout() {
           <NavLink to="/alert-rules" onClick={closeSidebar}>Alert Rules</NavLink>
           <NavLink to="/profile" onClick={closeSidebar}>Profile</NavLink>
         </nav>
+        <button className="theme-toggle" onClick={toggleTheme}>
+          {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+        </button>
         <button className="logout-btn" onClick={handleLogout}>
           Sign out
         </button>
