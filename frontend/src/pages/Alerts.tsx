@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import api from '../api/client';
 import AlertDetailModal from '../components/AlertDetailModal';
+import { useToast } from '../components/ToastContainer';
 import { useSocket } from '../hooks/useSocket';
 import './Alerts.css';
 
@@ -71,9 +72,14 @@ export default function Alerts() {
     };
   }, []);
 
+  const { addToast } = useToast();
+
   const onTriggered = useCallback((ev: AlertEvent) => {
     setEvents((prev) => [ev, ...prev]);
-  }, []);
+    const severity = deriveSeverity(ev);
+    const label = metricLabels[ev.metric] ?? ev.metric;
+    addToast(`Alert: ${label} — ${ev.value.toLocaleString()}`, severity);
+  }, [addToast]);
 
   const onAcknowledged = useCallback(
     (data: { eventId: string; acknowledgedAt: string }) => {
