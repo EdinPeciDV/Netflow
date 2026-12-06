@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
+import AutoRefresh from '../components/AutoRefresh';
 import TopTalkers from '../components/TopTalkers';
 import TrafficChart from '../components/TrafficChart';
 import './Dashboard.css';
@@ -37,30 +38,30 @@ export default function Dashboard() {
   const [deviceCount, setDeviceCount] = useState<number | null>(null);
   const [alertCount, setAlertCount] = useState<number | null>(null);
   const [error, setError] = useState('');
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const loadData = useCallback(async () => {
+    try {
+      const [flowRes, devRes, alertRes] = await Promise.all([
+        api.get<Stats>('/flows/stats'),
+        api.get<{ id: string }[]>('/devices'),
+        api.get<{ id: string }[]>('/alert-events'),
+      ]);
+      setStats(flowRes.data);
+      setDeviceCount(devRes.data.length);
+      setAlertCount(alertRes.data.length);
+      setError('');
+    } catch {
+      setError('Failed to load dashboard data');
+    }
+  }, []);
 
   useEffect(() => {
-    let cancelled = false;
+    loadData();
+  }, [loadData, refreshKey]);
 
-    async function load() {
-      try {
-        const [flowRes, devRes, alertRes] = await Promise.all([
-          api.get<Stats>('/flows/stats'),
-          api.get<{ id: string }[]>('/devices'),
-          api.get<{ id: string }[]>('/alert-events'),
-        ]);
-        if (cancelled) return;
-        setStats(flowRes.data);
-        setDeviceCount(devRes.data.length);
-        setAlertCount(alertRes.data.length);
-      } catch {
-        if (!cancelled) setError('Failed to load dashboard data');
-      }
-    }
-
-    load();
-    return () => {
-      cancelled = true;
-    };
+  const handleRefresh = useCallback(() => {
+    setRefreshKey((k) => k + 1);
   }, []);
 
   if (error) {
@@ -69,7 +70,10 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h2>Dashboard</h2>
+      <div className="dashboard-header">
+        <h2>Dashboard</h2>
+        <AutoRefresh onRefresh={handleRefresh} />
+      </div>
       <div className="stats-grid">
         <StatsCard
           label="Devices"
