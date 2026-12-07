@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
 import ExportButton from '../components/ExportButton';
+import { useSort } from '../hooks/useSort';
 import { downloadBlob, flowsToCsv, flowsToJson } from '../utils/exportData';
 import './Flows.css';
 
@@ -99,6 +100,7 @@ export default function Flows() {
   }
 
   const hasFilters = deviceId || protocol || startFrom || endBefore;
+  const { sorted, sort, toggle } = useSort<Flow, keyof Flow>(flows, 'createdAt');
 
   const handleExport = useCallback(
     (format: 'csv' | 'json') => {
@@ -171,16 +173,26 @@ export default function Flows() {
           <table className="flows-table">
             <thead>
               <tr>
-                <th>Time</th>
-                <th>Source</th>
-                <th>Destination</th>
+                <th className="sortable" onClick={() => toggle('createdAt')}>
+                  Time {sort.key === 'createdAt' ? (sort.dir === 'asc' ? '▲' : '▼') : ''}
+                </th>
+                <th className="sortable" onClick={() => toggle('srcAddr')}>
+                  Source {sort.key === 'srcAddr' ? (sort.dir === 'asc' ? '▲' : '▼') : ''}
+                </th>
+                <th className="sortable" onClick={() => toggle('dstAddr')}>
+                  Destination {sort.key === 'dstAddr' ? (sort.dir === 'asc' ? '▲' : '▼') : ''}
+                </th>
                 <th>Protocol</th>
-                <th>Bytes</th>
-                <th>Packets</th>
+                <th className="sortable" onClick={() => toggle('bytes')}>
+                  Bytes {sort.key === 'bytes' ? (sort.dir === 'asc' ? '▲' : '▼') : ''}
+                </th>
+                <th className="sortable" onClick={() => toggle('packets')}>
+                  Packets {sort.key === 'packets' ? (sort.dir === 'asc' ? '▲' : '▼') : ''}
+                </th>
               </tr>
             </thead>
             <tbody>
-              {flows.map((f) => (
+              {sorted.map((f) => (
                 <tr key={f.id}>
                   <td className="flow-time">{formatTime(f.createdAt)}</td>
                   <td className="flow-addr">{f.srcAddr}:{f.srcPort}</td>

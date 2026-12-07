@@ -1,6 +1,7 @@
 import { useEffect, useState, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/client';
+import { useSort } from '../hooks/useSort';
 import './Devices.css';
 
 interface Device {
@@ -36,6 +37,7 @@ export default function Devices() {
   const [ipAddress, setIpAddress] = useState('');
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const { sorted, sort, toggle } = useSort<Device, keyof Device>(devices, 'name');
 
   useEffect(() => {
     let cancelled = false;
@@ -124,14 +126,20 @@ export default function Devices() {
           <thead>
             <tr>
               <th>Status</th>
-              <th>Name</th>
-              <th>IP Address</th>
-              <th>Last Seen</th>
+              <th className="sortable" onClick={() => toggle('name')}>
+                Name {sort.key === 'name' ? (sort.dir === 'asc' ? '▲' : '▼') : ''}
+              </th>
+              <th className="sortable" onClick={() => toggle('ipAddress')}>
+                IP Address {sort.key === 'ipAddress' ? (sort.dir === 'asc' ? '▲' : '▼') : ''}
+              </th>
+              <th className="sortable" onClick={() => toggle('lastSeenAt')}>
+                Last Seen {sort.key === 'lastSeenAt' ? (sort.dir === 'asc' ? '▲' : '▼') : ''}
+              </th>
               <th></th>
             </tr>
           </thead>
           <tbody>
-            {devices.map((d) => (
+            {sorted.map((d) => (
               <tr key={d.id} onClick={() => navigate(`/devices/${d.id}`)}>
                 <td>
                   <span
