@@ -55,3 +55,12 @@ h2 {
   font-weight: 600;
   margin-bottom: 1rem;
 }
+
+.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable:hover {
+  color: var(--accent-text);
+}
