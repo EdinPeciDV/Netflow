@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
 import ExportButton from '../components/ExportButton';
+import Pagination from '../components/Pagination';
 import { useSort } from '../hooks/useSort';
 import { downloadBlob, flowsToCsv, flowsToJson } from '../utils/exportData';
 import './Flows.css';
@@ -204,23 +205,12 @@ export default function Flows() {
               ))}
             </tbody>
           </table>
-          <div className="flows-pagination">
-            <button
-              className="btn-secondary"
-              disabled={page === 0}
-              onClick={() => setPage((p) => p - 1)}
-            >
-              ← Prev
-            </button>
-            <span className="page-info">Page {page + 1}</span>
-            <button
-              className="btn-secondary"
-              disabled={flows.length < limit}
-              onClick={() => setPage((p) => p + 1)}
-            >
-              Next →
-            </button>
-          </div>
+          <Pagination
+            page={page}
+            hasNext={flows.length >= limit}
+            onPageChange={setPage}
+            itemCount={flows.length}
+          />
         </>
       )}
     </div>
