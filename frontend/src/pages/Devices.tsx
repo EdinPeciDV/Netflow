@@ -1,6 +1,7 @@
 import { useEffect, useState, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/client';
+import Pagination from '../components/Pagination';
 import { useSort } from '../hooks/useSort';
 import './Devices.css';
 
@@ -37,12 +38,15 @@ export default function Devices() {
   const [ipAddress, setIpAddress] = useState('');
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [page, setPage] = useState(0);
+  const limit = 25;
   const { sorted, sort, toggle } = useSort<Device, keyof Device>(devices, 'name');
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
     api
-      .get<Device[]>('/devices')
+      .get<Device[]>('/devices', { params: { limit, offset: page * limit } })
       .then((res) => {
         if (!cancelled) setDevices(res.data);
       })
@@ -55,7 +59,7 @@ export default function Devices() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [page]);
 
   async function handleRegister(e: FormEvent) {
     e.preventDefault();
@@ -122,6 +126,7 @@ export default function Devices() {
           <p>No devices registered yet.</p>
         </div>
       ) : (
+        <>
         <table className="devices-table">
           <thead>
             <tr>
@@ -165,6 +170,13 @@ export default function Devices() {
             ))}
           </tbody>
         </table>
+        <Pagination
+          page={page}
+          hasNext={devices.length >= limit}
+          onPageChange={setPage}
+          itemCount={devices.length}
+        />
+      </>
       )}
     </div>
   );
