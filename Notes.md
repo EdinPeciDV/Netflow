@@ -192,3 +192,7 @@ Added client-side column sorting to both the Devices and Flows tables. Created a
 ## Day 42: Reusable pagination component
 
 Built a shared `Pagination` component (`components/Pagination.tsx` + CSS) that accepts `page`, `hasNext`, `onPageChange`, and an optional `itemCount` for a count label. Prev/Next buttons disable at the boundaries (page 0, no more items). Added pagination to the Devices page — the device list now fetches in pages of 25 via `limit`/`offset` query params, with a page counter and item count displayed between the nav buttons. Refactored the Flows page to replace its inline pagination markup with the shared `Pagination` component, removing ~15 lines of duplicated JSX and keeping both tables consistent.
+
+## Day 43: Command palette with keyboard shortcut
+
+Added a command palette for quick page navigation. Created a `useKeyboardShortcut` hook (`hooks/useKeyboardShortcut.ts`) that registers a global keydown listener with optional Ctrl/Meta modifier support. Built a `CommandPalette` component — a modal overlay triggered by Ctrl+K (or Cmd+K on Mac) that lists all app pages with keyword-based fuzzy filtering. Users can type to filter, use arrow keys to navigate results, press Enter to go, or Escape to close. Each result shows the page label and its route path. The palette is wired into the Layout shell and a "Search Ctrl+K" button in the sidebar provides discoverability. Styled to match the dark theme with an indigo-tinted selection highlight.
