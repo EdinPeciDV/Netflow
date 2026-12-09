@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 import Breadcrumbs from './Breadcrumbs';
+import CommandPalette from './CommandPalette';
 import './Layout.css';
 
 export default function Layout() {
@@ -10,6 +12,10 @@ export default function Layout() {
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  const togglePalette = useCallback(() => setPaletteOpen((o) => !o), []);
+  useKeyboardShortcut('k', togglePalette, { ctrlOrMeta: true });
 
   function handleLogout() {
     logout();
@@ -40,6 +46,9 @@ export default function Layout() {
           <NavLink to="/alert-rules" onClick={closeSidebar}>Alert Rules</NavLink>
           <NavLink to="/profile" onClick={closeSidebar}>Profile</NavLink>
         </nav>
+        <button className="search-shortcut" onClick={() => setPaletteOpen(true)}>
+          Search <kbd>Ctrl+K</kbd>
+        </button>
         <button className="theme-toggle" onClick={toggleTheme}>
           {theme === 'dark' ? 'Light mode' : 'Dark mode'}
         </button>
@@ -51,6 +60,7 @@ export default function Layout() {
         <Breadcrumbs />
         <Outlet />
       </main>
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
 }

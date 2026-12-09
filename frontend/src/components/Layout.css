@@ -49,8 +49,39 @@
   font-weight: 600;
 }
 
-.theme-toggle {
+.search-shortcut {
   margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.search-shortcut:hover {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.search-shortcut kbd {
+  background: var(--bg-deeper, #12121f);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  font-family: inherit;
+  margin-left: 0.5rem;
+}
+
+.theme-toggle {
   padding: 0.5rem 0.75rem;
   background: none;
   border: 1px solid var(--border);
