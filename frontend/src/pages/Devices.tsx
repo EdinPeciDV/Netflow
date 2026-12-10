@@ -123,13 +123,23 @@ export default function Devices() {
             <option value="online">Online</option>
             <option value="offline">Offline</option>
           </select>
-          <input
-            className="devices-search"
-            type="text"
-            placeholder="Filter by name or IP..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+          <div className="devices-search-wrap">
+            <input
+              className="devices-search"
+              type="text"
+              placeholder="Filter by name or IP..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            {(search || statusFilter !== 'all') && (
+              <button
+                className="devices-clear-btn"
+                onClick={() => { setSearch(''); setStatusFilter('all'); }}
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
       </div>
 

@@ -107,6 +107,27 @@
   color: #666;
 }
 
+.devices-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.devices-clear-btn {
+  background: transparent;
+  border: 1px solid #2a2a40;
+  border-radius: 6px;
+  color: #888;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+}
+
+.devices-clear-btn:hover {
+  border-color: #646cff;
+  color: #ccc;
+}
+
 .last-seen {
   color: #888;
   font-size: 0.85rem;
