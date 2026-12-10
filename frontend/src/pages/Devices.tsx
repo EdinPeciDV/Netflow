@@ -1,4 +1,4 @@
-import { useEffect, useState, FormEvent } from 'react';
+import { useEffect, useMemo, useState, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/client';
 import Pagination from '../components/Pagination';
@@ -39,8 +39,22 @@ export default function Devices() {
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [page, setPage] = useState(0);
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'online' | 'offline'>('all');
   const limit = 25;
-  const { sorted, sort, toggle } = useSort<Device, keyof Device>(devices, 'name');
+
+  const filtered = useMemo(() => {
+    let result = devices;
+    if (statusFilter === 'online') result = result.filter((d) => isOnline(d.lastSeenAt));
+    if (statusFilter === 'offline') result = result.filter((d) => !isOnline(d.lastSeenAt));
+    const q = search.toLowerCase().trim();
+    if (q) result = result.filter((d) => d.name.toLowerCase().includes(q) || d.ipAddress.includes(q));
+    return result;
+  }, [devices, search, statusFilter]);
+
+  const onlineCount = useMemo(() => devices.filter((d) => isOnline(d.lastSeenAt)).length, [devices]);
+
+  const { sorted, sort, toggle } = useSort<Device, keyof Device>(filtered, 'name');
 
   useEffect(() => {
     let cancelled = false;
@@ -91,7 +105,32 @@ export default function Devices() {
   return (
     <div>
       <div className="devices-header">
-        <h2>Devices</h2>
+        <h2>
+          Devices
+          {devices.length > 0 && (
+            <span className="devices-count">
+              {onlineCount} online &middot; {devices.length} total
+            </span>
+          )}
+        </h2>
+        <div className="devices-toolbar">
+          <select
+            className="devices-status-filter"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as 'all' | 'online' | 'offline')}
+          >
+            <option value="all">All Status</option>
+            <option value="online">Online</option>
+            <option value="offline">Offline</option>
+          </select>
+          <input
+            className="devices-search"
+            type="text"
+            placeholder="Filter by name or IP..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
       </div>
 
       <form className="register-form" onSubmit={handleRegister}>
@@ -124,6 +163,10 @@ export default function Devices() {
       ) : devices.length === 0 ? (
         <div className="devices-empty">
           <p>No devices registered yet.</p>
+        </div>
+      ) : sorted.length === 0 ? (
+        <div className="devices-empty">
+          <p>No devices match &ldquo;{search}&rdquo;</p>
         </div>
       ) : (
         <>
