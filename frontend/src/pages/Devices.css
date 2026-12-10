@@ -60,6 +60,53 @@
   align-items: center;
 }
 
+.devices-count {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #888;
+  margin-left: 0.75rem;
+}
+
+.devices-toolbar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.devices-status-filter {
+  background: #1a1a2e;
+  border: 1px solid #2a2a40;
+  border-radius: 6px;
+  padding: 0.45rem 0.5rem;
+  color: #ccc;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.devices-status-filter:focus {
+  outline: none;
+  border-color: #646cff;
+}
+
+.devices-search {
+  background: #1a1a2e;
+  border: 1px solid #2a2a40;
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+  color: #fff;
+  font-size: 0.85rem;
+  width: 220px;
+}
+
+.devices-search:focus {
+  outline: none;
+  border-color: #646cff;
+}
+
+.devices-search::placeholder {
+  color: #666;
+}
+
 .last-seen {
   color: #888;
   font-size: 0.85rem;
