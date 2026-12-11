@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/client';
 import Pagination from '../components/Pagination';
+import Skeleton from '../components/Skeleton';
 import { useSort } from '../hooks/useSort';
 import './Devices.css';
 
@@ -169,7 +170,9 @@ export default function Devices() {
       {formError && <p className="form-error">{formError}</p>}
 
       {loading ? (
-        <p style={{ color: '#888', marginTop: '1rem' }}>Loading…</p>
+        <div style={{ marginTop: '1rem' }}>
+          <Skeleton variant="row" count={6} />
+        </div>
       ) : devices.length === 0 ? (
         <div className="devices-empty">
           <p>No devices registered yet.</p>

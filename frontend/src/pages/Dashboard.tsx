@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
 import AutoRefresh from '../components/AutoRefresh';
+import Skeleton from '../components/Skeleton';
 import TopTalkers from '../components/TopTalkers';
 import TrafficChart from '../components/TrafficChart';
 import './Dashboard.css';
@@ -68,36 +69,41 @@ export default function Dashboard() {
     return <div className="dashboard-error">{error}</div>;
   }
 
+  const isLoading = stats === null;
+
   return (
     <div>
       <div className="dashboard-header">
         <h2>Dashboard</h2>
         <AutoRefresh onRefresh={handleRefresh} />
       </div>
-      <div className="stats-grid">
-        <StatsCard
-          label="Devices"
-          value={deviceCount ?? '—'}
-        />
-        <StatsCard
-          label="Total Flows"
-          value={stats?.totalFlows ?? '—'}
-        />
-        <StatsCard
-          label="Traffic"
-          value={stats ? formatBytes(stats.totalBytes) : '—'}
-        />
-        <StatsCard
-          label="Packets"
-          value={stats?.totalPackets ?? '—'}
-        />
-        <StatsCard
-          label="Alerts"
-          value={alertCount ?? '—'}
-        />
-      </div>
-      <TrafficChart />
-      <TopTalkers />
+      {isLoading ? (
+        <div className="stats-grid">
+          <Skeleton variant="card" />
+          <Skeleton variant="card" />
+          <Skeleton variant="card" />
+          <Skeleton variant="card" />
+          <Skeleton variant="card" />
+        </div>
+      ) : (
+        <div className="stats-grid">
+          <StatsCard label="Devices" value={deviceCount ?? 0} />
+          <StatsCard label="Total Flows" value={stats.totalFlows} />
+          <StatsCard label="Traffic" value={formatBytes(stats.totalBytes)} />
+          <StatsCard label="Packets" value={stats.totalPackets} />
+          <StatsCard label="Alerts" value={alertCount ?? 0} />
+        </div>
+      )}
+      {isLoading ? (
+        <Skeleton variant="chart" />
+      ) : (
+        <TrafficChart />
+      )}
+      {isLoading ? (
+        <Skeleton variant="chart" />
+      ) : (
+        <TopTalkers />
+      )}
     </div>
   );
 }
