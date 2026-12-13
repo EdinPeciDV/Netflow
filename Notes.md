@@ -208,3 +208,7 @@ Added a reusable `Skeleton` shimmer component (`components/Skeleton.tsx` + CSS) 
 ## Day 46: Unit tests for Devices module
 
 Started the quality phase (Days 46–55) with unit tests for the Devices domain. Created `devices.service.spec.ts` with 8 tests covering all four service methods: `create` (save delegation), `findAllForUser` (admin sees all vs viewer sees own), `findOne` (happy path, NotFoundException for missing, ForbiddenException for non-owner, admin bypass), and `remove` (authorized removal, propagated NotFoundException). Used `@nestjs/testing` with a mocked TypeORM repository. Added `devices.controller.spec.ts` with 4 tests verifying the controller delegates correctly to the service for create, findAll, findOne, and remove. Total: 12 new tests across both files.
+
+## Day 47: Swagger / OpenAPI documentation
+
+Installed `@nestjs/swagger` and configured the Swagger module in `main.ts`. The API docs are served at `/api/docs` with bearer auth support, a title, description, and version. Added `@ApiTags`, `@ApiOperation`, and `@ApiResponse` decorators to the Auth controller (register and login endpoints with 201/409/401 responses) and the Devices controller (CRUD endpoints with `@ApiBearerAuth` and 200/201/204/404 responses). Added `@ApiProperty` decorators with examples to `LoginDto`, `RegisterDto`, and `RegisterDeviceDto` so the Swagger UI shows field descriptions and try-it-out payloads.
