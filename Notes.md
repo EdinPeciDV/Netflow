@@ -220,3 +220,7 @@ Added multi-stage Dockerfiles for both backend and frontend. The backend Dockerf
 ## Day 49: GitHub Actions CI pipeline
 
 Added a GitHub Actions CI workflow (`.github/workflows/ci.yml`) that runs on every push and pull request to `main`. The pipeline has two parallel jobs: **backend** and **frontend**. The backend job spins up a PostgreSQL 16 service container, installs dependencies with `npm ci`, then runs `lint`, `test`, and `build` in sequence. The frontend job installs dependencies and runs `lint` and `build`. Both jobs use Node 20 with npm caching keyed to their respective `package-lock.json` files for faster installs. This gives the project automated quality gates — broken lint, failing tests, or build errors now block merges.
+
+## Day 50: Husky pre-commit hooks with lint-staged
+
+Added pre-commit quality gates using Husky and lint-staged. Created a root `package.json` that ties the monorepo together with workspace-level scripts (`lint:backend`, `lint:frontend`, `test:backend`) and a `prepare` script that initializes Husky on `npm install`. Configured lint-staged via `.lintstagedrc.json` with two rules: backend TypeScript files run through ESLint with `--fix` and `--no-warn-ignored`, while frontend `.ts`/`.tsx` files run through oxlint. Added a `.husky/pre-commit` hook that invokes `npx lint-staged`, so every commit automatically lints only the staged files — catching errors locally before they reach the CI pipeline from Day 49.
