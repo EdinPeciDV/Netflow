@@ -1,0 +1,8 @@
+{
+  "backend/src/**/*.ts": [
+    "eslint --fix --no-warn-ignored"
+  ],
+  "frontend/src/**/*.{ts,tsx}": [
+    "oxlint"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "netflow",
+  "version": "0.0.1",
+  "private": true,
+  "description": "NetFlow real-time network traffic monitoring",
+  "scripts": {
+    "prepare": "husky",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "test:backend": "cd backend && npm test"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.3"
+  }
+}
