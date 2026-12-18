@@ -30,5 +30,9 @@ backend/dist/
 # Vite
 frontend/dist/
 
+# Test coverage reports
+coverage/
+backend/coverage/
+
 # Graphify knowledge graph (local only, never committed)
 graphify-out/
