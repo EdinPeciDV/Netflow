@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CacheModule } from '@nestjs/cache-manager';
@@ -11,6 +11,7 @@ import { DevicesModule } from './devices/devices.module';
 import { FlowsModule } from './flows/flows.module';
 import { AlertRulesModule } from './alerts/alert-rules.module';
 import { AlertEventsModule } from './alerts/alert-events.module';
+import { RequestLoggerMiddleware } from './common';
 
 @Module({
   imports: [
@@ -52,4 +53,8 @@ import { AlertEventsModule } from './alerts/alert-events.module';
     AlertEventsModule,
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(RequestLoggerMiddleware).forRoutes('*');
+  }
+}
