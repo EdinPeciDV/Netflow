@@ -2,7 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
-import { AppLogger, AllExceptionsFilter } from './common';
+import { AppLogger, AllExceptionsFilter, ResponseEnvelopeInterceptor } from './common';
 
 async function bootstrap() {
   const logger = new AppLogger();
@@ -10,6 +10,7 @@ async function bootstrap() {
   app.setGlobalPrefix('api');
   app.enableCors();
   app.useGlobalFilters(new AllExceptionsFilter());
+  app.useGlobalInterceptors(new ResponseEnvelopeInterceptor());
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, transform: true }),
   );
