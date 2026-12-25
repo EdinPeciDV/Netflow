@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { CacheModule } from '@nestjs/cache-manager';
 import { redisStore } from 'cache-manager-ioredis-yet';
 import { appConfig, dbConfig, jwtConfig, redisConfig } from './config/env.config';
+import { validateEnv } from './config/env.validation';
 import { HealthModule } from './health/health.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
@@ -18,6 +19,7 @@ import { RequestLoggerMiddleware } from './common';
     ConfigModule.forRoot({
       isGlobal: true,
       load: [appConfig, dbConfig, redisConfig, jwtConfig],
+      validate: validateEnv,
     }),
     CacheModule.registerAsync({
       isGlobal: true,
