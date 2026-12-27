@@ -12,6 +12,7 @@ import { DevicesModule } from './devices/devices.module';
 import { FlowsModule } from './flows/flows.module';
 import { AlertRulesModule } from './alerts/alert-rules.module';
 import { AlertEventsModule } from './alerts/alert-events.module';
+import { AnomalyModule } from './anomaly/anomaly.module';
 import { RequestLoggerMiddleware } from './common';
 
 @Module({
@@ -53,6 +54,7 @@ import { RequestLoggerMiddleware } from './common';
     FlowsModule,
     AlertRulesModule,
     AlertEventsModule,
+    AnomalyModule,
   ],
 })
 export class AppModule implements NestModule {
