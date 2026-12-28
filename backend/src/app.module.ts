@@ -13,6 +13,7 @@ import { FlowsModule } from './flows/flows.module';
 import { AlertRulesModule } from './alerts/alert-rules.module';
 import { AlertEventsModule } from './alerts/alert-events.module';
 import { AnomalyModule } from './anomaly/anomaly.module';
+import { GeoIpModule } from './geoip/geoip.module';
 import { RequestLoggerMiddleware } from './common';
 
 @Module({
@@ -55,6 +56,7 @@ import { RequestLoggerMiddleware } from './common';
     AlertRulesModule,
     AlertEventsModule,
     AnomalyModule,
+    GeoIpModule,
   ],
 })
 export class AppModule implements NestModule {

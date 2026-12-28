@@ -9,6 +9,7 @@ import { AggregateFlowsDto, BucketSize } from './dto/aggregate-flows.dto';
 import { IngestFlowDto } from './dto/ingest-flow.dto';
 import { QueryFlowsDto } from './dto/query-flows.dto';
 import { FlowRecord } from './entities/flow-record.entity';
+import { GeoIpService } from '../geoip/geoip.service';
 import { FlowsGateway } from './flows.gateway';
 
 @Injectable()
@@ -21,6 +22,7 @@ export class FlowsService {
     private readonly gateway: FlowsGateway,
     private readonly alertEventsService: AlertEventsService,
     private readonly alertsGateway: AlertsGateway,
+    private readonly geoIpService: GeoIpService,
   ) {}
 
   async findMany(
@@ -136,8 +138,13 @@ export class FlowsService {
     });
     if (!device) throw new NotFoundException('Device not found');
 
-    const records = dto.records.map((r) =>
-      this.flowsRepo.create({
+    const allIps = dto.records.flatMap((r) => [r.srcIp, r.dstIp]);
+    const geoMap = await this.geoIpService.lookupBatch(allIps);
+
+    const records = dto.records.map((r) => {
+      const srcGeo = geoMap.get(r.srcIp);
+      const dstGeo = geoMap.get(r.dstIp);
+      return this.flowsRepo.create({
         device,
         srcIp: r.srcIp,
         dstIp: r.dstIp,
@@ -148,8 +155,14 @@ export class FlowsService {
         packets: r.packets,
         startTime: new Date(r.startTime),
         endTime: new Date(r.endTime),
-      }),
-    );
+        srcCountry: srcGeo?.country ?? null,
+        srcLatitude: srcGeo?.latitude ?? null,
+        srcLongitude: srcGeo?.longitude ?? null,
+        dstCountry: dstGeo?.country ?? null,
+        dstLatitude: dstGeo?.latitude ?? null,
+        dstLongitude: dstGeo?.longitude ?? null,
+      });
+    });
 
     await this.flowsRepo.save(records);
     this.gateway.broadcastFlows(dto.deviceId, records);
