@@ -11,6 +11,7 @@ import { QueryFlowsDto } from './dto/query-flows.dto';
 import { FlowRecord } from './entities/flow-record.entity';
 import { GeoIpService } from '../geoip/geoip.service';
 import { FlowsGateway } from './flows.gateway';
+import { protocolName } from './protocol-map';
 
 @Injectable()
 export class FlowsService {
@@ -217,5 +218,37 @@ export class FlowsService {
         totalBytes: r.totalBytes ?? '0',
         flowCount: parseInt(r.flowCount, 10),
       }));
+  }
+
+  async protocolBreakdown(deviceId?: string): Promise<
+    { protocol: number; name: string; flowCount: number; totalBytes: string; totalPackets: number }[]
+  > {
+    const qb = this.flowsRepo
+      .createQueryBuilder('fr')
+      .select('fr.protocol', 'protocol')
+      .addSelect('COUNT(fr.id)', 'flowCount')
+      .addSelect('SUM(fr.bytes)', 'totalBytes')
+      .addSelect('SUM(fr.packets)', 'totalPackets')
+      .groupBy('fr.protocol')
+      .orderBy('"totalBytes"', 'DESC');
+
+    if (deviceId) {
+      qb.leftJoin('fr.device', 'device').where('device.id = :deviceId', { deviceId });
+    }
+
+    const rows = await qb.getRawMany<{
+      protocol: number;
+      flowCount: string;
+      totalBytes: string;
+      totalPackets: string;
+    }>();
+
+    return rows.map((r) => ({
+      protocol: Number(r.protocol),
+      name: protocolName(Number(r.protocol)),
+      flowCount: parseInt(r.flowCount, 10),
+      totalBytes: r.totalBytes ?? '0',
+      totalPackets: parseInt(r.totalPackets, 10),
+    }));
   }
 }
