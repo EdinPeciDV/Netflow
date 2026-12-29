@@ -34,4 +34,9 @@ export class FlowsController {
   topTalkers(@Query('limit') limit?: string) {
     return this.flowsService.topTalkers(limit ? parseInt(limit, 10) : undefined);
   }
+
+  @Get('protocols')
+  protocolBreakdown(@Query('deviceId') deviceId?: string) {
+    return this.flowsService.protocolBreakdown(deviceId);
+  }
 }
