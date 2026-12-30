@@ -5,6 +5,7 @@ import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Cache } from 'cache-manager';
 import { AlertEvent } from './entities/alert-event.entity';
 import { AlertRule, AlertMetric } from './entities/alert-rule.entity';
+import { WebhookService } from './webhook.service';
 
 @Injectable()
 export class AlertEventsService {
@@ -14,6 +15,7 @@ export class AlertEventsService {
     @InjectRepository(AlertRule)
     private readonly rulesRepo: Repository<AlertRule>,
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
+    private readonly webhookService: WebhookService,
   ) {}
 
   async evaluate(
@@ -44,9 +46,12 @@ export class AlertEventsService {
         if (onCooldown) continue;
       }
 
-      fired.push(
-        await this.create({ alertRuleId: rule.id, deviceId, metric, value }),
-      );
+      const event = await this.create({ alertRuleId: rule.id, deviceId, metric, value });
+      fired.push(event);
+
+      if (rule.webhookUrl) {
+        this.webhookService.fire(rule.webhookUrl, event).catch(() => {});
+      }
 
       if (rule.cooldownSeconds > 0) {
         await this.cache.set(cooldownKey, 1, rule.cooldownSeconds * 1000);
