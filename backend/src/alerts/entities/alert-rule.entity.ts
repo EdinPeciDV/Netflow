@@ -47,6 +47,9 @@ export class AlertRule {
   @Column({ type: 'int', default: 300 })
   cooldownSeconds: number;
 
+  @Column({ type: 'varchar', length: 2048, nullable: true, default: null })
+  webhookUrl: string | null;
+
   @CreateDateColumn()
   createdAt: Date;
 
